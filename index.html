@@ -592,10 +592,6 @@
       line-height: 1.5;
     }
 
-    .service-card-link {
-      display: block;
-    }
-
     .text-link {
       display: inline-block;
       margin-top: 12px;
@@ -606,33 +602,10 @@
     }
 
     .site-header a:focus-visible,
-    .service-card-link:focus-visible,
+    .service-info-card:focus-visible,
     .text-link:focus-visible {
       outline: 2px solid var(--accent-dark);
       outline-offset: 2px;
-    }
-
-    .testing-panel {
-      background: var(--mist);
-    }
-
-    .testing-panel h3 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .testing-panel ol {
-      margin: 14px 0 0;
-      padding-inline-start: 1.35rem;
-    }
-
-    .testing-panel li + li {
-      margin-top: 10px;
-    }
-
-    .testing-panel li::marker {
-      color: var(--accent-dark);
-      font-weight: 800;
     }
 
     .footer-links {
@@ -1803,7 +1776,6 @@
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#services">Services</a>
-        <a href="#testing">Testing</a>
         <a href="#about">About</a>
         <a href="#mood">Support Finder</a>
         <a href="#location">Location</a>
@@ -1821,7 +1793,6 @@
 
     <nav id="mobileMenu" class="mobile-menu" aria-label="Main navigation">
       <a href="#services">Services</a>
-      <a href="#testing">Psychometric Testing</a>
       <a href="#about">About</a>
       <a href="#mood">Support Finder</a>
       <a href="#location">Location</a>
@@ -2054,7 +2025,6 @@
             <p class="text">
               Explore support for emotional and relationship concerns, personal growth, and career decisions.
             </p>
-            <a href="#testing" class="text-link">Explore Psychometric Testing</a>
           </div>
 
           <div class="gallery-controls">
@@ -2137,14 +2107,14 @@
               </div>
             </article>
 
-            <a href="#testing" class="service-info-card service-card-link" aria-label="Learn about Psychometric Testing">
+            <article class="service-info-card" onclick="openServiceDetail(this)" onkeydown="handleServiceCardKey(event, this)" tabindex="0" role="button" aria-label="Read more about Psychometric Testing">
               <img class="service-photo" src="https://images.pexels.com/photos/9064387/pexels-photo-9064387.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" decoding="async" onerror="serviceImageFallback(this, 'Psychometric Testing')" />
               <div class="service-fallback" aria-hidden="true">Psychometric Testing</div>
               <div class="service-content">
                 <h3>Psychometric Testing</h3>
                 <p>Structured assessment to help you better understand your strengths and areas of difficulty.</p>
               </div>
-            </a>
+            </article>
 
             <article class="service-info-card" onclick="openServiceDetail(this)" onkeydown="handleServiceCardKey(event, this)" tabindex="0" role="button" aria-label="Read more about Career Counseling and Guidance">
               <img class="service-photo" src="https://images.pexels.com/photos/5989933/pexels-photo-5989933.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Professional career counselling and guidance session" loading="lazy" decoding="async" onerror="serviceImageFallback(this, 'Career Counseling and Guidance')" />
@@ -2155,31 +2125,6 @@
               </div>
             </article>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="testing" class="section" aria-labelledby="testing-title">
-      <div class="wrap two-col">
-        <div>
-          <h2 id="testing-title" class="title">Psychometric Testing</h2>
-          <p class="text">
-            A psychometric assessment gives you a structured way to explore your strengths and areas of difficulty.
-            Tell Saloni what you’d like to understand so you can discuss which assessments are available and whether one fits your needs.
-          </p>
-          <div class="btn-row">
-            <a href="https://wa.me/918108719701?text=Hello%2C%20I%E2%80%99d%20like%20to%20ask%20about%20psychometric%20testing%20at%20Rujal%20Counselling." target="_blank" rel="noopener" class="btn btn-primary btn-reassurance-accent">Ask about testing on WhatsApp</a>
-          </div>
-          <a href="#booking" class="text-link" id="testing-booking">Use the appointment form</a>
-        </div>
-
-        <div class="plain-panel testing-panel">
-          <h3>Before you book</h3>
-          <ol class="text">
-            <li><strong>Start with a question.</strong> Share what you’re hoping the assessment will help you understand.</li>
-            <li><strong>Ask what’s available.</strong> Check which assessments cover your concern and what the appointment involves.</li>
-            <li><strong>Check what’s included.</strong> Ask about fees, timing, and how you can discuss the results.</li>
-          </ol>
         </div>
       </div>
     </section>
@@ -2231,8 +2176,7 @@
             <button class="chip btn btn-secondary" onclick="selectMood(5, this)">Anger Management</button>
             <button class="chip btn btn-secondary" onclick="selectMood(6, this)">Emotional Wellbeing</button>
             <button class="chip btn btn-secondary" onclick="selectMood(7, this)">Self Growth Support</button>
-            <button class="chip btn btn-secondary" onclick="selectMood(8, this)">Psychometric Testing</button>
-            <button class="chip btn btn-secondary" onclick="selectMood(9, this)">Career Counseling and Guidance</button>
+            <button class="chip btn btn-secondary" onclick="selectMood(8, this)">Career Counseling and Guidance</button>
           </div>
 
           <div class="result-box">
@@ -2400,7 +2344,6 @@
             <option>Grief or loss</option>
             <option>Relationship concern</option>
             <option>Personal growth</option>
-            <option value="Psychometric Testing">Psychometric Testing</option>
             <option>Not sure yet</option>
           </select>
 
@@ -2525,16 +2468,6 @@
               <p>No. You can begin with whatever feels easiest. The conversation will be guided gently and at your pace.</p>
             </div>
           </div>
-
-          <div class="faq reveal" onclick="toggleFaq(this)" onkeydown="handleFaqKey(event, this)" role="button" tabindex="0" aria-expanded="false">
-            <div class="faq-question">
-              <h3>How do I enquire about psychometric testing?</h3>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </div>
-            <div class="faq-answer">
-              <p>Send a message on WhatsApp or select Psychometric Testing in the appointment form. You can ask which assessments are available, what they involve, and what is included before deciding.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -2613,11 +2546,6 @@
         title: "Self Growth Support",
         text: "If you are struggling with confidence, boundaries, or self-doubt, counselling can help you understand patterns and move forward with more clarity.",
         message: "Hello, I would like to get support for self-doubt, confidence, and personal growth. I want to know how counselling can help me."
-      },
-      {
-        title: "Psychometric Testing",
-        text: "Structured assessment to help you better understand your strengths and areas of difficulty.",
-        message: "Hello, I’d like to ask about psychometric testing at Rujal Counselling."
       },
       {
         title: "Career Counseling and Guidance",
@@ -2961,10 +2889,6 @@
       }
     }
 
-    document.getElementById("testing-booking").addEventListener("click", () => {
-      document.getElementById("concernInput").value = "Psychometric Testing";
-    });
-
     function sendBooking(event) {
       event.preventDefault();
       const name = document.getElementById("nameInput").value.trim();
@@ -2974,10 +2898,7 @@
       const date = document.getElementById("dateInput").value || "Not selected";
       const time = document.getElementById("timeInput").value || "Not selected";
       const message = document.getElementById("messageInput").value.trim() || "No message";
-      const request = concern === "Psychometric Testing"
-        ? "I would like to ask about psychometric testing."
-        : "I would like to book a counselling session.";
-      const text = `Hello, my name is ${name}. ${request} Phone: ${phone} Concern: ${concern} Preference: ${mode} Preferred date: ${date} Preferred time: ${time} Message: ${message}`;
+      const text = `Hello, my name is ${name}. I would like to book a counselling session. Phone: ${phone} Concern: ${concern} Preference: ${mode} Preferred date: ${date} Preferred time: ${time} Message: ${message}`;
       document.getElementById("bookingStatus").textContent = "Opening WhatsApp...";
       window.open(`https://wa.me/918108719701?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
