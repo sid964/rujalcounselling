@@ -30,6 +30,15 @@ jobs:
           cp "Low mood.webp" preview-assets/low-mood.webp
           cp "Grief.webp" preview-assets/grief.webp
           cp "counselling-skills-psychotherapies.jpg" preview-assets/certificate1.jpg
+          cp "ma-certificate.jpg" preview-assets/certificate2.jpg
+          cp "cbt-certificate.jpg" preview-assets/certificate3.jpg
+          cp "relationship-counselling-certificate.jpg" preview-assets/certificate4.jpg
+          cp "ace-community-mentor-2023.jpg" preview-assets/certificate5.jpg
+          cp "IMG_0996.JPG" preview-assets/privacy.jpg
+          curl -fsSL --max-time 12 "https://images.pexels.com/photos/4640840/pexels-photo-4640840.jpeg?auto=compress&cs=tinysrgb&w=900" -o preview-assets/emotional-wellbeing.jpg || true
+          curl -fsSL --max-time 12 "https://images.pexels.com/photos/3958416/pexels-photo-3958416.jpeg?auto=compress&cs=tinysrgb&w=900" -o preview-assets/self-growth.jpg || true
+          curl -fsSL --max-time 12 "https://images.pexels.com/photos/9064387/pexels-photo-9064387.jpeg?auto=compress&cs=tinysrgb&w=900" -o preview-assets/testing.jpg || true
+          curl -fsSL --max-time 12 "https://images.pexels.com/photos/5989933/pexels-photo-5989933.jpeg?auto=compress&cs=tinysrgb&w=900" -o preview-assets/career.jpg || true
       - uses: actions/upload-artifact@v4
         with:
           name: rujal-editorial-preview-assets
