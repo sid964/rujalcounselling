@@ -1,0 +1,65 @@
+name: Build lossless responsive images
+
+on:
+  push:
+    branches:
+      - perf/lossless-responsive-images
+    paths:
+      - scripts/optimize_images.py
+      - .github/workflows/image-performance.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    if: github.ref == 'refs/heads/perf/lossless-responsive-images'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image encoder
+        run: python -m pip install 'Pillow==11.3.0'
+      - name: Build lossless responsive WebP images
+        run: python scripts/optimize_images.py
+      - name: Confirm images and page contain optimized sources
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.sources = 0
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'source' and dict(attrs).get('type') == 'image/webp':
+                      self.sources += 1
+
+          root = Path('optimized')
+          images = list(root.glob('*.webp'))
+          assert len(images) >= 25, len(images)
+          check = Check()
+          check.feed(Path('index.html').read_text(encoding='utf-8'))
+          assert check.sources >= 9, check.sources
+          print(f'Validated {len(images)} responsive variants and {check.sources} image sources')
+          PY
+      - name: Commit image-only delivery improvements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html optimized/
+          if ! git diff --cached --quiet; then
+            git commit -m "perf: deliver lossless responsive website images"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Image assets and HTML are already current"
+          fi
