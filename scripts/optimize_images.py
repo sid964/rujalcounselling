@@ -100,8 +100,8 @@ def insert_responsive_sources(html: str, filename: str, sizes: str,
 
     srcset = ", ".join(f"{url} {width}w" for width, url in variants)
     pattern = re.compile(
-        r'(?P<indent>^[ \\t]*)(?P<img><img\\b[^\\n>]*\\bsrc="'
-        + re.escape(filename) + r'"[^\\n>]*>)',
+        r'(?P<indent>^[ \t]*)(?P<img><img\b[^\n>]*\bsrc="'
+        + re.escape(filename) + r'"[^\n>]*>)',
         flags=re.MULTILINE | re.IGNORECASE,
     )
 
@@ -110,10 +110,10 @@ def insert_responsive_sources(html: str, filename: str, sizes: str,
         # display:contents keeps the image itself in the same layout position.
         # CSS selectors for .gallery-card img, .about-photo img, etc. remain intact.
         return (
-            f'{indent}<picture style="display: contents;">\\n'
+            f'{indent}<picture style="display: contents;">\n'
             f'{indent}  <source type="image/webp" srcset="{srcset}" '
-            f'sizes="{sizes}" />\\n'
-            f'{indent}  {tag}\\n'
+            f'sizes="{sizes}" />\n'
+            f'{indent}  {tag}\n'
             f'{indent}</picture>'
         )
 
