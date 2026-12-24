@@ -2044,7 +2044,10 @@
             </article>
 
             <article class="service-info-card" onclick="openServiceDetail(this)" onkeydown="handleServiceCardKey(event, this)" tabindex="0" role="button" aria-label="Read more about Grief and Emotional support">
-              <img class="service-photo" src="Grief.webp" alt="Comforting hands offering support, representing grief counselling" loading="lazy" decoding="async" onerror="serviceImageFallback(this, 'Grief & Emotional')" />
+              <picture style="display: contents;">
+                <source type="image/webp" srcset="optimized/relationship-jpg-480w.webp 480w, optimized/relationship-jpg-800w.webp 800w, optimized/relationship-jpg-1200w.webp 1200w" sizes="(max-width: 760px) 90vw, 420px" />
+                <img class="service-photo service-photo--relationship" src="Relationship.jpg.jpeg" alt="Couple attending a relationship counselling session together" loading="lazy" decoding="async" onerror="serviceImageFallback(this, 'Grief & Emotional')" />
+              </picture>
               <div class="service-fallback">Grief & Emotional</div>
               <div class="service-content">
                 <h3>Grief & Emotional</h3>
@@ -2053,10 +2056,7 @@
             </article>
 
             <article class="service-info-card" onclick="openServiceDetail(this)" onkeydown="handleServiceCardKey(event, this)" tabindex="0" role="button" aria-label="Read more about Relationship counselling">
-              <picture style="display: contents;">
-                <source type="image/webp" srcset="optimized/relationship-jpg-480w.webp 480w, optimized/relationship-jpg-800w.webp 800w, optimized/relationship-jpg-1200w.webp 1200w" sizes="(max-width: 760px) 90vw, 420px" />
-                <img class="service-photo service-photo--relationship" src="Relationship.jpg.jpeg" alt="Couple attending a relationship counselling session together" loading="lazy" decoding="async" onerror="serviceImageFallback(this, 'Relationship')" />
-              </picture>
+              <img class="service-photo" src="Grief.webp" alt="Comforting hands offering support, representing grief counselling" loading="lazy" decoding="async" onerror="serviceImageFallback(this, 'Relationship')" />
               <div class="service-fallback">Relationship</div>
               <div class="service-content">
                 <h3>Relationship</h3>
