@@ -1,0 +1,37 @@
+name: Prepare isolated preview photos
+
+on:
+  push:
+    branches: [preview/rujal-editorial-polish]
+    paths: [.github/workflows/preview-photo-assets.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build preview photo set from unchanged site assets
+        run: |
+          mkdir -p preview-assets
+          cp "optimized/screenshot-2026-05-21-131617-2-216w.webp" preview-assets/logo.webp
+          cp "optimized/img-0866-960w.webp" preview-assets/saloni.webp
+          cp "optimized/img-0857-960w.webp" preview-assets/counselling-room.webp
+          cp "optimized/img-0727-640w.webp" preview-assets/entrance.webp
+          cp "optimized/img-0896-640w.webp" preview-assets/reception.webp
+          cp "optimized/file-00000000defc71faae62d8ea2efacb36-640w.webp" preview-assets/balcony.webp
+          cp "optimized/relationship-jpg-480w.webp" preview-assets/relationship.webp
+          cp "optimized/anger-management-jpg-480w.webp" preview-assets/anger.webp
+          cp "optimized/communication-jpg-480w.webp" preview-assets/communication.webp
+          cp "Anxiert and stress.webp" preview-assets/anxiety.webp
+          cp "Low mood.webp" preview-assets/low-mood.webp
+          cp "Grief.webp" preview-assets/grief.webp
+          cp "counselling-skills-psychotherapies.jpg" preview-assets/certificate1.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rujal-editorial-preview-assets
+          path: preview-assets/
+          retention-days: 5
