@@ -1,0 +1,29 @@
+name: Export Rujal animation HTML preview
+
+on:
+  push:
+    branches:
+      - preview/rujal-motion-v1
+    paths:
+      - Rujal_Animation_Preview.html
+      - .github/workflows/motion-preview-artifact.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check HTML exists and motion is present
+        run: |
+          test -s Rujal_Animation_Preview.html
+          grep -q 'rujal-motion-preview' Rujal_Animation_Preview.html
+          grep -q 'rujal-motion-script' Rujal_Animation_Preview.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rujal-motion-html-preview
+          path: Rujal_Animation_Preview.html
+          retention-days: 30
